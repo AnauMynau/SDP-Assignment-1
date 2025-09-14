@@ -1,12 +1,16 @@
 package com.example.report;
 
-public interface ReportBuilder<T> {
-    ReportBuilder<T> setTitle(String title);
-    ReportBuilder<T> setAuthor(String author);
-    ReportBuilder<T> setDate(String dateIso);
-    ReportBuilder<T> addSection(Section section);
-    ReportBuilder<T> setFooter(String footer);
+import java.time.LocalDate;
 
-    T build();
+public interface ReportBuilder {
+    ReportBuilder title(String title);
+    ReportBuilder author(String author);
+    ReportBuilder createdAt(LocalDate date);
+    ReportBuilder format(ReportFormat format);
+    ReportBuilder addSection(Section section);
+
+    Report build();
+
+
 }
 
